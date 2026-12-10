@@ -1,0 +1,21 @@
+# Visual Studio generated files
+bin/
+obj/
+.vs/
+
+# Database files
+*.mdf
+*.ldf
+*.bak
+
+# Private database folders
+App_Data/
+Database/
+
+# Temporary files
+*.tmp
+*.log
+
+# User-specific files
+*.user
+*.suo

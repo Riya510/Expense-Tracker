@@ -1,0 +1,85 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.Master.cs" Inherits="Expensoo.SiteMaster" %>
+<!DOCTYPE html>
+<html>
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Expensoo Tracker — <asp:ContentPlaceHolder ID="TitleContent" runat="server" /></title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,520;9..144,640&family=Outfit:wght@380;520;650&display=swap" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="<%= ResolveUrl("~/CSS/style.css?v=20261202_sidebar") %>" rel="stylesheet" />
+    <script>
+        (function () {
+            var saved = localStorage.getItem("expensoo-theme") || "light";
+            document.documentElement.setAttribute("data-theme", saved);
+        })();
+    </script>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+        <div class="app-shell">
+            <aside class="sidebar" id="sidebar">
+                <div class="sidebar-head">
+                    <div>
+                        <div class="brand">EXPEN<span>SOO</span></div>
+                        <div class="brand-note">Expensoo Tracker</div>
+                    </div>
+                    <button type="button" class="sidebar-close" data-menu-close="1" aria-label="Close menu">&times;</button>
+                </div>
+                
+                <asp:HyperLink ID="navDash" runat="server" NavigateUrl="~/Dashboard.aspx" CssClass="nav-link-app" Text="Dashboard" />
+                <asp:HyperLink ID="navIncome" runat="server" NavigateUrl="~/AddIncome.aspx" CssClass="nav-link-app" Text="Enter income" />
+                <asp:HyperLink ID="navIncomeList" runat="server" NavigateUrl="~/ViewIncome.aspx" CssClass="nav-link-app" Text="Income history" />
+                <asp:HyperLink ID="navExpense" runat="server" NavigateUrl="~/AddExpense.aspx" CssClass="nav-link-app" Text="Enter expense" />
+                <asp:HyperLink ID="navExpenseList" runat="server" NavigateUrl="~/ViewExpenses.aspx" CssClass="nav-link-app" Text="Expenses" />
+                <asp:HyperLink ID="navMonth" runat="server" NavigateUrl="~/MonthlyReport.aspx" CssClass="nav-link-app" Text="Monthly report" />
+                <asp:HyperLink ID="navYear" runat="server" NavigateUrl="~/YearlyReport.aspx" CssClass="nav-link-app" Text="Yearly report" />
+                <asp:HyperLink ID="navProfile" runat="server" NavigateUrl="~/Profile.aspx" CssClass="nav-link-app" Text="Profile" />
+                
+                <asp:PlaceHolder ID="phAdminNav" runat="server" Visible="false">
+                    <div style="margin: 14px 0 6px 0; border-top: 1px solid rgba(255,255,255,0.18); padding-top: 10px; font-size: 11px; text-transform: uppercase; color: #e2b15a; letter-spacing: 0.6px; font-weight: 600;">Admin Module</div>
+                    <asp:HyperLink ID="navAdminDash" runat="server" NavigateUrl="~/AdminDashboard.aspx" CssClass="nav-link-app" Text="Admin Dashboard" />
+                    <asp:HyperLink ID="navAdminUsers" runat="server" NavigateUrl="~/AdminUsers.aspx" CssClass="nav-link-app" Text="User Management" />
+                    <asp:HyperLink ID="navAdminTx" runat="server" NavigateUrl="~/AdminTransactions.aspx" CssClass="nav-link-app" Text="Transaction Monitor" />
+                    <asp:HyperLink ID="navAdminCat" runat="server" NavigateUrl="~/AdminCategories.aspx" CssClass="nav-link-app" Text="Manage System Data" />
+                    <asp:HyperLink ID="navAdminReports" runat="server" NavigateUrl="~/AdminReports.aspx" CssClass="nav-link-app" Text="Reports & Analytics" />
+                </asp:PlaceHolder>
+
+                <asp:HyperLink ID="navLogout" runat="server" NavigateUrl="~/Logout.aspx" CssClass="nav-link-app" style="margin-top:8px; border-top:1px solid rgba(255,255,255,0.12); padding-top:10px;" Text="Logout" />
+                <div class="sidebar-foot">Income, then expense, then the balance.</div>
+            </aside>
+            <div class="workspace">
+                <header class="topbar">
+                    <div style="display:flex;align-items:center;gap:12px;">
+                        <button type="button" class="btn-ghost menu-btn" data-menu-toggle="1">Menu</button>
+                        <h1><asp:ContentPlaceHolder ID="HeadingContent" runat="server" /></h1>
+                    </div>
+                    <div class="top-actions" style="display:flex;align-items:center;gap:10px;">
+                        <span class="who" style="display:inline-flex;align-items:center;gap:6px;">
+                            <asp:Literal ID="litUser" runat="server" />
+                            <asp:Literal ID="litBadge" runat="server" />
+                        </span>
+                        <asp:HyperLink ID="lnkHeaderLogout" runat="server" NavigateUrl="~/AdminLogout.aspx" Visible="false" CssClass="btn-logout-header" title="Logout">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;">
+                                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                                <polyline points="16 17 21 12 16 7"></polyline>
+                                <line x1="21" y1="12" x2="9" y2="12"></line>
+                            </svg>
+                            <span>Logout</span>
+                        </asp:HyperLink>
+                        <button type="button" class="btn-ghost" data-theme-toggle="1" title="Toggle theme" aria-label="Toggle theme" style="font-size:1.1rem; line-height:1; padding:6px 12px;">&#9790;</button>
+                    </div>
+                </header>
+                <main class="page">
+                    <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+                </main>
+            </div>
+        </div>
+    </form>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="<%= ResolveUrl("~/JavaScript/script.js?v=20261130_resp") %>"></script>
+</body>
+</html>
